@@ -76,7 +76,8 @@ export default function LogInBox(){
             </LoginTextContainer>
             <AuthInput
             label = "이메일"
-            placeholder = "학교 이메일을 입력하세요"/>
+            placeholder = "학교 이메일을 입력하세요"
+            type = 'text'/>
             <InputContainer>
                 <AuthInput
                 label = "비밀번호"

@@ -51,7 +51,7 @@ const ShowText = styled.text`
 interface authBoxProps{
     label : string;
     placeholder:string;
-    type?:'text'|'email'|'password';
+    type?:'text'|'password';
 }
 export default function authBox({label,placeholder,type='text'}:authBoxProps){
     const [isShowPassword, setIsShowPassword] = useState(false);
@@ -60,7 +60,7 @@ export default function authBox({label,placeholder,type='text'}:authBoxProps){
         <AuthContainer>
             <Label>{label}</Label>
             <InputContainer>
-                <Input placeholder={placeholder} type={type == 'password' && isShowPassword ? 'text':'password'}/>
+                <Input placeholder={placeholder} type={type == 'password' && isShowPassword ? 'text':type}/>
                 {isPassword && (
                 <ShowText type="button" onClick={() => setIsShowPassword((prev) => !prev)}>
                     {isShowPassword ? '숨기기' : '보기'}
