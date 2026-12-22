@@ -66,8 +66,14 @@ const CheckImg = styled.img`
     margin-top:1px;
 `
 
+export function handleEmailCheck(){
+    const EmailPattern = /^[^\s@]+@dsm\.hs\.kr$/;
+    const [email, setEmail] = useState('');
+    const isValid = EmailPattern.test(email.trim())
+
+}
 export default function LogInBox(){
-    const [isOnCheck, setIsOnCheck] = useState(false);
+    const [isOnCheck, setIsOnCheck] = useState(true);
     return(
         <LoginContainer>
             <LoginTextContainer>
@@ -77,12 +83,14 @@ export default function LogInBox(){
             <AuthInput
             label = "이메일"
             placeholder = "학교 이메일을 입력하세요"
-            type = 'text'/>
+            type = 'text'
+            buttontext=''/>
             <InputContainer>
                 <AuthInput
                 label = "비밀번호"
                 placeholder = "비밀번호를 입력하세요"
-                type="password"/>
+                type="password"
+                buttontext=''/>
                 <LoginStateSame>
                     <LoginStateContainer>
                         <CheckBox onClick={()=>setIsOnCheck((prev)=>!prev)}>
@@ -92,7 +100,12 @@ export default function LogInBox(){
                     </LoginStateContainer>
                 </LoginStateSame>
             </InputContainer>
-            <SubmitButtonDiv buttontext="로그인"/>
+            <SubmitButtonDiv 
+            buttontext="로그인"
+            stateText="아직 회원이 아니신가요?"
+            signupText="회원가입"
+            to = '/signup'
+            />
         </LoginContainer>
     )
 }

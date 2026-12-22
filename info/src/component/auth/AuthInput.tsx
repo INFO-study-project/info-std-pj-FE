@@ -2,6 +2,14 @@ import styled from '@emotion/styled'
 import { useState } from 'react'
 
 
+const Container = styled.div`
+    display:flex;
+    justify-content:center;
+    
+    flex-direction:column;
+    gap:10px;
+`
+
 const AuthContainer = styled.div`
     width:100%;
     height:80px;;
@@ -9,6 +17,7 @@ const AuthContainer = styled.div`
     gap: 10px;
     flex-direction:column;
     user-select:none;
+    
 `
 const Label = styled.div`
     color:#000;
@@ -23,6 +32,7 @@ const InputContainer = styled.div`
     justify-content:space-between;
     position: relative;
     align-items:center;
+    gap:5px;
 `
 const Input = styled.input`
     width:100%;
@@ -47,16 +57,80 @@ const ShowText = styled.text`
     user-select:none;
     cursor:pointer;
 `
+// const EmailCheck = styled.div`
+//     width:20%;
+//     height:85%;
+//     font-size:14px;
+//     color:#000;
+//     border:#adadad solid 2px;
+//     border-radius:10px;
+//     display:flex;
+//     justify-content:center;
+//     align-items:center;
+//     cursor:pointer;
+//     &:hover{
+//         background-color:#dfe3ea;
+//         color:#000000;
+//         border:#dfe3ea solid 2px;
+//     }
+// `
+// const EmailCode = styled.div`
+//     width:13%;
+//     height:85%;
+//     font-size:14px;
+//     color:#000;
+//     border:#adadad solid 2px;
+//     border-radius:10px;
+//     display:flex;
+//     justify-content:center;
+//     align-items:center;
+//     &:hover{
+//         background-color:#dfe3ea;
+//         color:#000000;
+//         border:#dfe3ea solid 2px;
+//     }
+// `
+const VerificationButton = styled.div`
+    width: 20%;
+  height: 85%;
+  font-size: 14px;
+  color: #000;
+  background-color: transparent;
+  border: 2px solid #adadad;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
 
+  &[data-variant='code'] {
+    width: 13%;
+  }
+
+  &:hover {
+    background-color: #dfe3ea;
+    border-color: #dfe3ea;
+  }
+`
 interface authBoxProps{
     label : string;
     placeholder:string;
-    type?:'text'|'password';
+    type?:'text'|'password' | 'email' |'Emailcode';
+    buttontext:string|'';
+    text?:string;
 }
-export default function authBox({label,placeholder,type='text'}:authBoxProps){
+export default function authBox({
+    label,
+    placeholder,
+    type='text',
+    buttontext,
+    text
+    }:authBoxProps){
+        
     const [isShowPassword, setIsShowPassword] = useState(false);
     const isPassword = type == 'password'
     return(
+        <Container>
         <AuthContainer>
             <Label>{label}</Label>
             <InputContainer>
@@ -66,8 +140,17 @@ export default function authBox({label,placeholder,type='text'}:authBoxProps){
                     {isShowPassword ? '숨기기' : '보기'}
                 </ShowText>
                 )}
+                {(type === 'email' || type === 'Emailcode') && (
+                <VerificationButton
+                    data-variant={type === 'Emailcode' ? 'code' : 'email'}
+                >
+                    {buttontext}
+                </VerificationButton>
+                )}
             </InputContainer>
             
         </AuthContainer>
+        <p style={{color:"#5A606B", fontSize:"13px"}}>{text}</p>
+        </Container>
     )
 }

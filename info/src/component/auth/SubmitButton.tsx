@@ -1,5 +1,5 @@
 import styled from "@emotion/styled"
-import { useState } from "react"
+import { Link } from 'react-router-dom'
 const ButtonContainer = styled.div`
     width:100%;
     height:100%;
@@ -25,23 +25,28 @@ const TextContainer = styled.div`
     color:#5A606B;
     user-select:none;
 `
-const SignUpText = styled.text`
+const SignUpText = styled(Link)`
     color:#4B52C9;
     text-decoration:underline;
     cursor: pointer;
 `
 interface SubmitButtonProps{
     buttontext:string;
+    stateText:string;
+    signupText:string;
+    to : "/login" | "/signup"
 }
-export default function SubmitButton({buttontext}:SubmitButtonProps){
+export default function SubmitButton({buttontext,stateText,signupText,to}:SubmitButtonProps){
     return (
         <ButtonContainer>
             <ButtonBox>
                 {buttontext}
             </ButtonBox>
             <TextContainer>
-                <p>아직 계정이 없나요?</p>
-                <SignUpText>회원가입</SignUpText>
+                <p>{stateText}</p>
+                <SignUpText
+                to = {to} >{signupText}
+                </SignUpText>
             </TextContainer>
         </ButtonContainer>
         
