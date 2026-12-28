@@ -8,13 +8,14 @@ const LoginContainer = styled.div`
     background-color:#fff;
     width:340px;
     height:400px;
-    padding:40px 30px 40px 30px;
+    padding:40px 30px 70px 30px;
     border: solid 2px #E6E8EC;
     border-radius:20px;
     overflow:hidden;
     display:flex;
     flex-direction:column;
     gap: 30px;
+    user-select:none;
 `
 const LoginTextContainer = styled.div`
     display:flex;

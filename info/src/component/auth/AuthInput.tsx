@@ -8,6 +8,7 @@ const Container = styled.div`
     
     flex-direction:column;
     gap:10px;
+    user-select:none;
 `
 
 const AuthContainer = styled.div`
@@ -116,7 +117,7 @@ interface authBoxProps{
     label : string;
     placeholder:string;
     type?:'text'|'password' | 'email' |'Emailcode';
-    buttontext:string|'';
+    buttontext?:string;
     text?:string;
 }
 export default function authBox({
