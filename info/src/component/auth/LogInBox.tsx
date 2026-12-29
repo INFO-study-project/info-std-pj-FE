@@ -61,37 +61,84 @@ const NoOnCheckBOx = styled.div`
 const InputContainer = styled.div`
     display:flex;
     flex-direction:column;
+    
 `
 const CheckImg = styled.img`
     background:none;
     margin-top:1px;
 `
-
-export function handleEmailCheck(){
-    const EmailPattern = /^[^\s@]+@dsm\.hs\.kr$/;
-    const [email, setEmail] = useState('');
-    const isValid = EmailPattern.test(email.trim())
-
+const ErrorTextContainer = styled.div`
+    position:relative;
+`
+const ErrorText = styled.text`
+    font-size:12px;
+    color:red;
+    position:absolute;
+    left:0px;
+    
+    background:none;
+`
+const admin = {
+    email:'20261106@dsm.hs.kr',
+    password: 'tjwls0026@@',
 }
 export default function LogInBox(){
     const [isOnCheck, setIsOnCheck] = useState(true);
+    const [error,setError] = useState(''); 
+    const [errorField, setErrorField] = useState<'email' | 'password' | 'both' | null>(null)
+    const [email, setEmail] = useState('');
+    const [password,setPassword] = useState('');
+    function EmailPasswordCheck(){
+        const schoolEmailPatern = /^[^\s@]+@dsm\.hs\.kr$/i;
+        if(!email.trim() || !password.trim()){
+            setError('이메일과 비밀번호를 모두 입력해주세요.')
+            setErrorField('both')
+        }else if(!schoolEmailPatern.test(email.trim())){
+            setError('이메일 형식을 확인해주세요')
+            setErrorField('email')
+        }else if(
+            email.trim().toLocaleLowerCase() !== admin.email ||
+            password !== admin.password
+            
+        ) {
+            setError('이메일 또는 비밀번호가 일치하지 않습니다.')
+            setErrorField('both')
+
+        }else{
+            setError('')
+        }
+    }
     return(
         <LoginContainer>
             <LoginTextContainer>
                 <p style={{fontSize:"23px", fontWeight:"800", userSelect:"none"}}>로그인</p>
                 <p style={{color:'#5A606B',userSelect:"none"}}>학교 이메일과 비밀번호로 로그인해 주세요</p>
             </LoginTextContainer>
-            <AuthInput
-            label = "이메일"
-            placeholder = "학교 이메일을 입력하세요"
-            type = 'text'
-            buttontext=''/>
+            <ErrorTextContainer>
+                <AuthInput 
+                label = "이메일"
+                placeholder = "학교 이메일을 입력하세요"
+                type = 'text'
+                buttontext=''
+                value={email}
+                onChange={(e)=>setEmail(e.currentTarget.value)}
+                isValid={errorField === 'email' || errorField === 'both'}
+                />
+                {error && (
+                    <ErrorText style={{fontSize:"12px"}}>{error}</ErrorText>
+                    
+                )}
+            </ErrorTextContainer>
             <InputContainer>
                 <AuthInput
                 label = "비밀번호"
                 placeholder = "비밀번호를 입력하세요"
                 type="password"
-                buttontext=''/>
+                buttontext=''
+                value={password}
+                onChange={(e)=>setPassword(e.currentTarget.value)}
+                isValid={errorField === 'password' || errorField === 'both'}/>
+                
                 <LoginStateSame>
                     <LoginStateContainer>
                         <CheckBox onClick={()=>setIsOnCheck((prev)=>!prev)}>
@@ -101,11 +148,13 @@ export default function LogInBox(){
                     </LoginStateContainer>
                 </LoginStateSame>
             </InputContainer>
+            
             <SubmitButtonDiv 
             buttontext="로그인"
             stateText="아직 회원이 아니신가요?"
             signupText="회원가입"
             to = '/signup'
+            onClick={EmailPasswordCheck}
             />
         </LoginContainer>
     )

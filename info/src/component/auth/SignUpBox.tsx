@@ -66,6 +66,7 @@ const StepContainer = styled.div`
     display:flex;
     flex-direction:column;
     gap:30px;
+    position:relative;
 `
 const EmailContainer= styled.div`
     
@@ -120,10 +121,130 @@ const GoLoginButton = styled(Link)`
     color:inherit;
     text-decoration:none;
 `
+const EmailErrorText = styled.text`
+    font-size:13px;
+    color:red;
+    position:absolute;
+    background:none;
+    top:170px;
+`
+const EmailCodeError = styled.text`
+    width:300px;
+    font-size:13px;
+    color:red;
+    position:absolute;
+    bottom:100px;
+`
+const PasswordErrorText = styled.text`
+    font-size:13px;
+    background:none;
+    color:red;
+    position:absolute;
+    bottom:215px;
+`
+const PasswordCheckErrorText = styled.text`
+    font-size:12px;
+    background:none;
+    color:red;
+    position:absolute;
+    bottom:95px;
+`
+const Error = styled.text`
+    font-size:13px;
+    background:none;
+    color:red;
+    position:absolute;
+    bottom:95px;
+`
+const adminSignup = {
+    email : '20261106@dsm.hs.kr',
+    emailCode : '239421',
+}
+
 export default function SignUpBox() {
     const [step,setStep] = useState(1);
-    const [password, setPassword] = useState("");
-    const [passwordCheck, setPasswordCheck] = useState("");
+    const [email,setEmail] = useState('');
+    const [emailCode, setEmailCode] = useState('');
+    const [password,setPassword] = useState('');
+    const [passwordError,setPasswordError] = useState('');
+    const [passwordCheck, setPasswordCheck] = useState('');
+    const [emailError,setEmailError] = useState('');
+    const [error,setError] = useState('');
+    const [name, setName] = useState('');
+    const [schoolNumber,setSchoolNumber] = useState('');
+    const [gisu,setGisu] = useState('');
+    const [isEmail,setIsEmail] = useState(false);
+    const [isEmailCode,setIsEmailCode] = useState(false);
+    const [errorField, setErrorField] = useState<'email' | 'password' | 'passwordcheck' | 'emailcode' | 'gisu' | 'schoolnumber' | 'name' | 'both' | null>(null)
+
+
+    function emailCheck(){
+         const schoolEmailpattern = /^[^\s@]+@dsm\.hs\.kr$/i;
+        if(!schoolEmailpattern.test(email.trim())){
+            setEmailError('이메일 형식을 확인해주세요.')
+            setErrorField('email')
+        } else if(email.trim() === adminSignup.email){
+            setEmailError('');
+            setIsEmail(true);
+            setErrorField(null)
+        } else{
+            setEmailError('');
+            setIsEmail(false);
+            setErrorField(null)
+        }
+    }
+    function step1Check(){
+        if(isEmail&&isEmailCode){
+            setError('');
+            setStep(2);
+        }
+        
+    }
+    function emailCodeCheck(){
+        if(emailCode!==adminSignup.emailCode){
+            setError('인증번호가 일치하지 않습니다.')
+            setErrorField('emailcode')
+        }
+         else if(emailCode===adminSignup.emailCode){
+            setError('');
+            setIsEmailCode(true);
+            setErrorField(null)
+
+        }
+    }
+    function step2Check(){
+        const passwordPattern = /^(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}$/
+        if(!passwordPattern.test(password)){
+            setError('');
+            setPasswordError('비밀번호는 특수문자, 숫자 포함 8자 이상입니다.');
+            setErrorField('password')
+        } else if(password !==passwordCheck){
+            setPasswordError('');
+            setError('비밀번호와 일치하지 않습니다.');
+            setErrorField('passwordcheck')
+        } else if(password == passwordCheck){
+            setError('');
+            setPasswordError('');
+            setStep(3);
+            setErrorField(null)
+        }else{
+            setError('');
+            setPasswordError('');
+            setErrorField(null)
+        }
+    }
+    function step3Check(){
+        if(!name.trim()||!schoolNumber.trim()||!gisu.trim()){
+            setError('모든 정보를 입력해주세요')
+            setErrorField('both')
+            
+        } else{
+            setError('');
+            setStep(4);
+            setErrorField(null)
+        }
+    }
+
     if(step===4){
         return(
             
@@ -165,19 +286,39 @@ export default function SignUpBox() {
                             label = "학교 이메일"
                             placeholder = "학교 이메일을 입력하세요."
                             type = 'email'
-                            buttontext = '인증요청'/>
+                            buttontext = '인증요청'
+                            value={email}
+                            onChange={(e)=>setEmail(e.currentTarget.value)}
+                            onButtonClick={emailCheck}
+                            isValid={errorField === 'email' || errorField === 'both'}/>
+                            {emailError && (
+                                <EmailErrorText>{emailError}</EmailErrorText>
+                            )}
                             <AuthInput
                             label = "인증번호"
                             placeholder = "인증번호를 입력하세요."
                             type='Emailcode'
                             buttontext = '확인'
-                            text="인증 요청을 보내면 인증문자를 전송합니다."/>
+                            text="인증 요청을 보내면 인증문자를 전송합니다."
+                            value={emailCode}
+                            onChange={(e)=>{
+                                const next = e.currentTarget.value
+                                if(/^[0-9]{0,6}$/.test(next)){
+                                    setEmailCode(next)
+                                    setIsEmailCode(false)
+                                }
+                            }}
+                            onButtonClick={emailCodeCheck}
+                            isValid={errorField === 'emailcode' || errorField === 'both'}/>
+                            {error && (
+                                <EmailCodeError>{error}</EmailCodeError>
+                            )}
                             <SubmitButton
                             buttontext="다음"
                             stateText="이미 회원이신가요?"
                             signupText="로그인"
                             to='/login'
-                            onClick={()=>setStep((prev)=>Math.min(prev+1,4))}
+                            onClick={step1Check}
                             />
                         </StepContainer>
                         
@@ -192,18 +333,30 @@ export default function SignUpBox() {
                             label = "비밀번호"
                             placeholder = "사용할 비밀번호를 입력하세요."
                             type = 'password'
+                            value={password}
+                            onChange={(e)=>setPassword(e.currentTarget.value)}
+                            isValid={errorField === 'password' ||  errorField==='both'}
                             />
+                            {passwordError && (
+                                <PasswordErrorText>{passwordError}</PasswordErrorText>
+                            )}
                             <AuthInput
                             label = "비밀번호 확인"
                             placeholder = "비밀번호를 한번 더 입력하세요."
-                            type='password'/>
+                            type='password'
+                            value={passwordCheck}
+                            onChange={(e)=>setPasswordCheck(e.currentTarget.value)}
+                            isValid={errorField==='passwordcheck' || errorField === 'both'}/>
+                            {error&&(
+                                <PasswordCheckErrorText>{error}</PasswordCheckErrorText>
+                            )}
                             <SubmitButton
                             buttontext="다음"
                             stateText="이미 회원이신가요?"
                             signupText="로그인"
                             to='/login'
                             type='step'
-                            onClick={()=>setStep((prev)=>Math.min(prev+1,4))}
+                            onClick={step2Check}
                             onPrev={()=>setStep((prev)=>Math.max(prev-1,1))}
                             />
                         </StepContainer>
@@ -218,18 +371,38 @@ export default function SignUpBox() {
                             label = "이름"
                             placeholder = "이름을 입력하세요."
                             type = 'text'
+                            value={name}
+                            onChange={(e)=>setName(e.currentTarget.value)}
+                            isValid={errorField==='both'}
                             />
                             <NumberContainer>
                                 <AuthInput
                                 label = "학번"
                                 placeholder = "학번 4자리를 입력하세요. "
                                 type = 'text'
+                                value={schoolNumber}
+                                onChange={(e)=>{
+                                    const next = e.currentTarget.value
+                                    if(/^(?:[1-3](?:[1-4](?:0[1-9]?|1[0-6]?)?)?)?$/.test(next)){
+                                        setSchoolNumber(next)
+                                    }
+                                }}
+                                isValid={errorField==='both'}
                                 />
                                 <AuthInput
                                 label = "기수"
                                 placeholder = "기수를 입력하세요"
                                 type = 'text'
+                                value={gisu}
+                                onChange={(e)=>{
+                                    const next = e.currentTarget.value
+                                    if(/^(?:[1-9]|1[0-2])?$/.test(next)){
+                                        setGisu(next)
+                                    }
+                                }}
+                                isValid={errorField==='both'}
                                 />
+                                <Error>{error}</Error>
                             </NumberContainer>
                             <SubmitButton
                             buttontext={step===3 ? "가입하기" : "다음"}
@@ -237,7 +410,7 @@ export default function SignUpBox() {
                             signupText="로그인"
                             to='/login'
                             type='step'
-                            onClick={()=>setStep((prev)=>Math.min(prev+1,4))}
+                            onClick={step3Check}
                             onPrev={()=>setStep((prev)=>Math.max(prev-1,1))}
                             />
                         </StepContainer>
@@ -248,4 +421,5 @@ export default function SignUpBox() {
             
         </LogInContainer>
     )
+    
 }

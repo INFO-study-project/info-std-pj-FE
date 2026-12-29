@@ -48,6 +48,10 @@ const Input = styled.input`
     border:none;
     border-radius:10px;
     user-select:none;
+
+    &[aria-invalid='true']{
+        border:solid 1px #ff0000;
+    }
 `
 const ShowText = styled.text`
     color:#4B52C9;
@@ -58,39 +62,7 @@ const ShowText = styled.text`
     user-select:none;
     cursor:pointer;
 `
-// const EmailCheck = styled.div`
-//     width:20%;
-//     height:85%;
-//     font-size:14px;
-//     color:#000;
-//     border:#adadad solid 2px;
-//     border-radius:10px;
-//     display:flex;
-//     justify-content:center;
-//     align-items:center;
-//     cursor:pointer;
-//     &:hover{
-//         background-color:#dfe3ea;
-//         color:#000000;
-//         border:#dfe3ea solid 2px;
-//     }
-// `
-// const EmailCode = styled.div`
-//     width:13%;
-//     height:85%;
-//     font-size:14px;
-//     color:#000;
-//     border:#adadad solid 2px;
-//     border-radius:10px;
-//     display:flex;
-//     justify-content:center;
-//     align-items:center;
-//     &:hover{
-//         background-color:#dfe3ea;
-//         color:#000000;
-//         border:#dfe3ea solid 2px;
-//     }
-// `
+
 const VerificationButton = styled.div`
     width: 20%;
   height: 85%;
@@ -119,13 +91,21 @@ interface authBoxProps{
     type?:'text'|'password' | 'email' |'Emailcode';
     buttontext?:string;
     text?:string;
+    value? : string;
+    onChange? : React.ChangeEventHandler<HTMLInputElement>
+    onButtonClick? : ()=>void;
+    isValid? : boolean;
 }
 export default function authBox({
     label,
     placeholder,
     type='text',
     buttontext,
-    text
+    text,
+    value,
+    onChange,
+    onButtonClick,
+    isValid,
     }:authBoxProps){
         
     const [isShowPassword, setIsShowPassword] = useState(false);
@@ -135,7 +115,12 @@ export default function authBox({
         <AuthContainer>
             <Label>{label}</Label>
             <InputContainer>
-                <Input placeholder={placeholder} type={type == 'password' && isShowPassword ? 'text':type}/>
+                <Input 
+                placeholder={placeholder} 
+                type={type == 'password' && isShowPassword ? 'text':type}
+                value={value}
+                onChange={onChange}
+                aria-invalid={isValid}/>
                 {isPassword && (
                 <ShowText type="button" onClick={() => setIsShowPassword((prev) => !prev)}>
                     {isShowPassword ? '숨기기' : '보기'}
@@ -144,6 +129,7 @@ export default function authBox({
                 {(type === 'email' || type === 'Emailcode') && (
                 <VerificationButton
                     data-variant={type === 'Emailcode' ? 'code' : 'email'}
+                    onClick={onButtonClick}
                 >
                     {buttontext}
                 </VerificationButton>
