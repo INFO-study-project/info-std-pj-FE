@@ -1,8 +1,9 @@
 import styled from "@emotion/styled"
 import { useState } from 'react'
 import AuthInput from "./AuthInput"
-import SubmitButton from "./SubmitButton"
+import SubmitButton from "../auth/SubmitButton"
 import Check from "../../assets/check.svg"
+import banerImg from "../../assets/회원가입 배너.svg"
 import {Link} from 'react-router-dom'
 
 const LogInContainer = styled.div`
@@ -17,11 +18,10 @@ const LogInContainer = styled.div`
 const BanerBox = styled.div`
     width:35%;
     height:100%;
-    background-color:#A8DCFF;
-    border:#A8DCFF solid 2px;
+    border:#E6E8EC solid 2px;
     border-right:none;
     border-radius: 30px 0 0 30px;
-    padding: 48px;
+    overflow:hidden;
     box-sizing: border-box;
 `
 const LogInInputBox = styled.div`
@@ -156,9 +156,17 @@ const Error = styled.text`
     position:absolute;
     bottom:95px;
 `
+const Banerimg = styled.img`
+    width:100%;
+    height:100%;
+    object-fit:cover;
+`
 const adminSignup = {
     email : '20261106@dsm.hs.kr',
     emailCode : '239421',
+    name:'박서진',
+    schoolnumber:'1106',
+    gisu:'12',
 }
 
 export default function SignUpBox() {
@@ -261,9 +269,11 @@ export default function SignUpBox() {
             </Step4Container>
         )
     }
-    return(
+    return( // --------------------------------------------------------------------베너이미지
         <LogInContainer>
-            <BanerBox></BanerBox>
+            <BanerBox> 
+                <Banerimg src={banerImg}/>
+            </BanerBox>
             
             <LogInInputBox>
                 <SwapContainer>

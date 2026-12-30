@@ -1,5 +1,6 @@
 import styled from '@emotion/styled'
 import { useState } from 'react'
+import {useNavigate} from 'react-router-dom'
 import AuthInput from "./AuthInput"
 import CheckPicture from "../../assets/check.svg"
 import SubmitButtonDiv from "./SubmitButton"
@@ -82,12 +83,17 @@ const admin = {
     email:'20261106@dsm.hs.kr',
     password: 'tjwls0026@@',
 }
-export default function LogInBox(){
+interface LogInBoxProps {
+  issuccess: () => void
+}
+export default function LogInBox({issuccess}:LogInBoxProps){
     const [isOnCheck, setIsOnCheck] = useState(true);
     const [error,setError] = useState(''); 
     const [errorField, setErrorField] = useState<'email' | 'password' | 'both' | null>(null)
     const [email, setEmail] = useState('');
     const [password,setPassword] = useState('');
+    const navigate = useNavigate()
+
     function EmailPasswordCheck(){
         const schoolEmailPatern = /^[^\s@]+@dsm\.hs\.kr$/i;
         if(!email.trim() || !password.trim()){
@@ -106,6 +112,8 @@ export default function LogInBox(){
 
         }else{
             setError('')
+            issuccess()
+            navigate('/',{replace:true})
         }
     }
     return(

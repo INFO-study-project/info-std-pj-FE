@@ -1,7 +1,7 @@
 import styled from '@emotion/styled'
 
 
-import LogInBox from "../component/auth/LogInBox"
+import LogInBox from "../../component/auth/LogInBox"
 
 const TitleBox = styled.div`
     min-height: 100vh;
@@ -10,11 +10,13 @@ const TitleBox = styled.div`
     justify-content: center;
     align-items: center;
 `
-
-export default function SignUpPage(){
+interface signinprops {
+    issuccess : () => void
+}
+export default function SigninPage({issuccess}:signinprops){
     return(
         <TitleBox>
-            <LogInBox/>
+            <LogInBox issuccess={issuccess}/>
         </TitleBox>
     )
 }
